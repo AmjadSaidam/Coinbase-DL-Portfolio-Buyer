@@ -1,4 +1,5 @@
 """
+benchmark fcn network, currently not implemented
 """
 import numpy as np
 import copy
