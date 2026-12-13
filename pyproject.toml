@@ -5,6 +5,7 @@ description = "Add your description here"
 authors = [
     { name = "Amjad Saidam", email = "amjadsaidama@gmail.com" }
 ]
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "coinbase-advanced-py==1.8.2",
@@ -33,3 +34,8 @@ torch = [
 name = "pytorch-cu128"
 url = "https://download.pytorch.org/whl/cu128"
 explicit = true
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
