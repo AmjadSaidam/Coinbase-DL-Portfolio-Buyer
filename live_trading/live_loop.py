@@ -358,7 +358,7 @@ def _sql_database(database_name: str,
 def _asset_universe():
     """"""
     asset_universe_env = os.environ.get('LIVE_ASSETS')
-    return [asset.strip() for asset in asset_universe_env.split(',') if asset.strip()]
+    return [asset.strip() for asset in asset_universe_env.split(',') if asset.strip()] # split on comma and remove whitespace
 
 # --- RUN PIPELINE ---
 if __name__ == '__main__':
