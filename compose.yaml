@@ -7,10 +7,11 @@
 # >>> docker compose up --build -d
 # >>> docker compose up --build -d service1 service2
 
-# for code changes (last for both):
+# for code changes ():
 # >>> docker compose up -d service1
 # >>> docker compose up -d service2
 # >>> docker compose up -d service1 service2
+# >>> docker compose restart service1 service2
 
 # --- DOCKERFILE IMAGES LOGIC ---
 services:

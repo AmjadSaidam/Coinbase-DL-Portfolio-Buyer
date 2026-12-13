@@ -77,6 +77,7 @@ USER appuser
 EXPOSE 8000
 
 # ---- Default Command ----
+# overwritten by .yaml
 # run first then comment in, and uncomment out 'CMD ["python", "-m", "live_trading.run_live"]' for the trading-strategy container
-CMD ["python", "telegram_bot.py"]
+CMD ["python", "telegram_bot.py"] 
 #CMD ["python", "-m", "live_trading.run_live"]
