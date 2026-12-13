@@ -243,10 +243,15 @@ def backtest(config: dict[str]):
     oos_weights = model_pipe['res']['weights']
     oos_asset_rt = np.asarray(oos_returns)[lookback:][: len(oos_port_rt)]
     # gate over the full slice so the rolling windows (<= 200 < lookback) warm up on the prepended
-    # in-sample bars, instead of silently returning "no crash" for the first `window` bars of every fold
+    # in-sample bars, instead of silently returning "no crash" for the first `window` bars of every fold.
+    # causal alignment: prediction i is decided on the close of bar lookback + i - 1 (prepare_features()
+    # subset [t - lookback, t)) and scored on bar lookback + i, so its gate must end on that decision
+    # bar - one before the bar being scored. slicing from `lookback` instead would gate return r_t with
+    # a window that already contains r_t, a one-bar lookahead the live loop (which only ever sees
+    # closed bars) cannot reproduce
     regime_mask = regime_gate(np.asarray(oos_returns), bench_idx,
                               model_pipe['regime_windows']['window_corr'],
-                              model_pipe['regime_windows']['window_exp'])[lookback:][: len(oos_port_rt)]
+                              model_pipe['regime_windows']['window_exp'])[lookback - 1:][: len(oos_port_rt)]
     model_pipe['res']['regime_mask'] = regime_mask # truth array, True when confluence of regimes, False otherwise
     # the exact per-bar asset returns/prices each prediction was scored against - persisted so the
     # notebook's equity accounting reads aligned ground truth instead of re-slicing data/ (which may
