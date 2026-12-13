@@ -99,7 +99,7 @@ async def get_asset_meta_data(update: Update,
         asset_metadata_payload = coinbase_account.client.get_product(product_id = asset)
         for k in keys:
             asset_metadata = str(getattr(asset_metadata_payload, k))
-            res[k] = float(asset_metadata.split('%')[0]) # drop '%' if present
+            res[k] = float(asset_metadata.split('%')[0]) / 100 # drop '%' if present
         text = '\n'.join(f'{k}: {v}' for k, v in res.items())
     except Exception as e:
         text = f'{asset} query error:\n{e}'
