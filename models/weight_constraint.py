@@ -1,6 +1,8 @@
 import torch 
 
-def min_rebalance(weights: torch.Tensor, minimum_value: float, iterations = 10) -> torch.Tensor:
+def min_rebalance(weights: torch.Tensor, 
+                  minimum_value: float, 
+                  iterations = 10) -> torch.Tensor:
     """ 
     """
     # clone_weights so we do not detach from computation graph 
