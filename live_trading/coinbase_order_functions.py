@@ -152,7 +152,7 @@ class CoinbaseTrader:
                 product = self.client.get_product(product_id = asset) # product endpoint data
             except Exception as e:
                 raise coin_error.CoinDataError(f'{asset} query error: {e}') from e
-            percent_change = float((product.price_percentage_change_24h).split()[0]) / 100 # split to drop '%'
+            percent_change = float((product.price_percentage_change_24h).split('%')[0]) / 100 # split to drop '%'
             price = float(product.price)
             change_price['change'].append(percent_change)
             change_price['price'].append(price)
